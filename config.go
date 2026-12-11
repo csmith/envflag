@@ -73,8 +73,7 @@ func configFor(opts []Option) *config {
 	return c
 }
 
-// defaultMapper maps flag names to environment variable names by uppercasing them and replacing dashes with
-// underscores.
+// defaultMapper maps flag names to environment variable names.
 func defaultMapper(flagName string) string {
 	return strings.ReplaceAll(strings.ReplaceAll(strings.ToUpper(flagName), "-", "_"), ".", "_")
 }

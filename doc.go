@@ -4,8 +4,9 @@ Package envflag facilitates setting standard Go flags using environment variable
 Basic usage
 
 Simply replace the typical call to flag.Parse() with envflag.Parse(). Flag names are mapped to environment variables
-by converting them to uppercase, and replacing dashes with underscores (e.g. `my-flag` => `MY_FLAG`). Command-line
-arguments will take precedence over environment variables where both are specified.
+by converting them to uppercase, and replacing dashes and dots with underscores (e.g. `my-flag` => `MY_FLAG`,
+`db.host` => `DB_HOST`). Command-line arguments will take precedence over environment variables where both are
+specified.
 
 Advanced usage
 
