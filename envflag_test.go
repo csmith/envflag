@@ -3,7 +3,6 @@ package envflag
 import (
 	"bytes"
 	"flag"
-	"os"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -17,13 +16,13 @@ func TestMapsEnvironmentVariables(t *testing.T) {
 		unsetFlag  = set.String("other-string", "baz", "A third flag")
 	)
 
-	os.Setenv("MY_STRING", "bar")
-	os.Setenv("MY_BOOL", "false")
+	t.Setenv("MY_STRING", "bar")
+	t.Setenv("MY_BOOL", "false")
 
 	Parse(WithFlagSet(set), WithArguments([]string{}))
 
 	assert.Equal(t, "bar", *stringFlag)
-	assert.Equal(t, false, *boolFlag)
+	assert.False(t, *boolFlag)
 	assert.Equal(t, "baz", *unsetFlag)
 }
 
@@ -35,13 +34,13 @@ func TestParsesAndPrefersArguments(t *testing.T) {
 		unsetFlag  = set.String("other-string", "baz", "A third flag")
 	)
 
-	os.Setenv("MY_STRING", "bar")
-	os.Setenv("MY_BOOL", "false")
+	t.Setenv("MY_STRING", "bar")
+	t.Setenv("MY_BOOL", "false")
 
 	Parse(WithFlagSet(set), WithArguments([]string{"-my-string", "qux", "-other-string=foo"}))
 
 	assert.Equal(t, "qux", *stringFlag)
-	assert.Equal(t, false, *boolFlag)
+	assert.False(t, *boolFlag)
 	assert.Equal(t, "foo", *unsetFlag)
 }
 
@@ -53,15 +52,15 @@ func TestWithPrefix(t *testing.T) {
 		unsetFlag  = set.String("other-string", "baz", "A third flag")
 	)
 
-	os.Setenv("MY_STRING", "bar2")
-	os.Setenv("MY_BOOL", "true")
-	os.Setenv("PREFIX_MY_STRING", "bar")
-	os.Setenv("PREFIX_MY_BOOL", "false")
+	t.Setenv("MY_STRING", "bar2")
+	t.Setenv("MY_BOOL", "true")
+	t.Setenv("PREFIX_MY_STRING", "bar")
+	t.Setenv("PREFIX_MY_BOOL", "false")
 
 	Parse(WithFlagSet(set), WithArguments([]string{}), WithPrefix("PREFIX_"))
 
 	assert.Equal(t, "bar", *stringFlag)
-	assert.Equal(t, false, *boolFlag)
+	assert.False(t, *boolFlag)
 	assert.Equal(t, "baz", *unsetFlag)
 }
 
@@ -119,7 +118,7 @@ func TestExitsStatusTwoForBadEnvVars(t *testing.T) {
 		}
 	}
 
-	os.Setenv("MY_INT", "seven")
+	t.Setenv("MY_INT", "seven")
 
 	buf := &bytes.Buffer{}
 	set.SetOutput(buf)
@@ -133,7 +132,7 @@ func TestExitsStatusTwoForBadEnvVars(t *testing.T) {
 func TestShowsEnvNamesInUsage(t *testing.T) {
 	var (
 		set = flag.NewFlagSet("test", flag.ContinueOnError)
-		_ = set.String("test-flag-plz-ignore", "foo", "Some usage")
+		_   = set.String("test-flag-plz-ignore", "foo", "Some usage")
 	)
 
 	buf := &bytes.Buffer{}
@@ -146,7 +145,7 @@ func TestShowsEnvNamesInUsage(t *testing.T) {
 func TestShowsPrefixedEnvNamesInUsage(t *testing.T) {
 	var (
 		set = flag.NewFlagSet("test", flag.ContinueOnError)
-		_ = set.String("test-flag-plz-ignore", "foo", "Some usage")
+		_   = set.String("test-flag-plz-ignore", "foo", "Some usage")
 	)
 
 	buf := &bytes.Buffer{}
@@ -159,7 +158,7 @@ func TestShowsPrefixedEnvNamesInUsage(t *testing.T) {
 func TestDoesntUpdateUsageIfShowInUsageDisabled(t *testing.T) {
 	var (
 		set = flag.NewFlagSet("test", flag.ContinueOnError)
-		_ = set.String("test-flag-plz-ignore", "foo", "Some usage")
+		_   = set.String("test-flag-plz-ignore", "foo", "Some usage")
 	)
 
 	buf := &bytes.Buffer{}

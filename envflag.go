@@ -53,7 +53,13 @@ func setValuesFromEnv(c *config) {
 		varName := c.mapper(f.Name)
 		if value, ok := os.LookupEnv(varName); ok {
 			if err := c.flagSet.Set(f.Name, value); err != nil {
-				_, _ = fmt.Fprintf(c.flagSet.Output(), "Unable to set flag %s value to %s from environment: %v\n", f.Name, value, err)
+				_, _ = fmt.Fprintf(
+					c.flagSet.Output(),
+					"Unable to set flag %s value to %s from environment: %v\n",
+					f.Name,
+					value,
+					err,
+				)
 				c.flagSet.Usage()
 				c.exit(2)
 			}
